@@ -16,5 +16,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 // Jalur Resource CRUD Data Siswa (Dilindungi Middleware Auth)
 Route::middleware(['auth'])->group(function (){
-    Route::resource('siswa', SiswaController::class);
+        Route::get('/siswa/export/excel', [SiswaController::class, 'exportExcel'])->name('siswa.export.excel');
+        Route::get('/siswa/export/pdf', [SiswaController::class, 'exportPdf'])->name('siswa.export.pdf');
+        Route::resource('siswa', SiswaController::class);
     });

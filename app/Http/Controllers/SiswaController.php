@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Exports\SiswaExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SiswaController extends Controller
 {
@@ -126,4 +129,19 @@ class SiswaController extends Controller
 
         return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil dihapus!');
     }
+
+    // Export Data ke Excel
+    public function exportExcel()
+    {
+        return Excel::download(new SiswaExport, 'data_siswa.xlsx');
+    }
+
+    // Export Data ke PDF
+    public function exportPdf()
+    {
+        $siswas = Siswa::all();
+        $pdf = Pdf::loadView('siswa.pdf', compact('siswas'));
+        return $pdf->download('data_siswa.pdf');
+    }
+
 }
