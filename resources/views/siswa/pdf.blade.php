@@ -1,3 +1,4 @@
+{{-- @var \Illuminate\Database\Eloquent\Collection|\App\Models\Siswa[] $siswas --}}
 
 <!DOCTYPE html>
 <html lang="id">

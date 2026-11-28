@@ -7,8 +7,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <!--<!-- Tautan CDN Bootstrap Icons -->
-    <!--<link rel="stylesheet" href="https://jsdelivr.net">-->-->
+    <!--Tautan CDN Bootstrap Icons -->
+    <!--<link rel="stylesheet" href="https://jsdelivr.net">-->
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
